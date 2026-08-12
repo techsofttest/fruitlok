@@ -1,6 +1,6 @@
 // app/layout.tsx
 import type { Metadata } from "next";
-import { Pacifico, Courgette } from "next/font/google";
+import { Pacifico, Patrick_Hand } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/global/Navbar";
 import Footer from "@/components/global/Footer";
@@ -11,8 +11,8 @@ const pacifico = Pacifico({
   weight: ["400"],
 });
 
-const courgette = Courgette({
-  variable: "--font-courgette",
+const patrickHand = Patrick_Hand({
+  variable: "--font-patrick-hand",
   subsets: ["latin"],
   weight: ["400"],
 });
@@ -31,7 +31,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${pacifico.variable} ${courgette.variable} h-full antialiased`}
+      className={`${pacifico.variable} ${patrickHand.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans text-foreground bg-background">
         <Navbar />

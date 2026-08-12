@@ -30,16 +30,14 @@ export default function AboutSection() {
 
           {/* High-contrast bold heading */}
           <h2 className="font-flavours text-4xl md:text-5xl font-extrabold text-brand-green leading-tight mb-6">
-            Kerala&apos;s Finest, Delivered Worldwide.
+            Let’s discover the remarkable flavours of tropical India.
           </h2>
 
           {/* Bold supporting description */}
-          <p className="text-lg md:text-2xl font-semibold text-zinc-800 leading-relaxed">
-            Fruitlok Flavours Pvt. Ltd is a B2B supplier of premium freeze-dried tropical
-            fruit ingredients sourced from the lush, sun-drenched farms of Kerala,
-            India. We transform nature&apos;s best — jackfruit, mango, and more —
-            into consistent, shelf-stable powders and pieces trusted by food
-            manufacturers worldwide.
+          <p className="text-lg md:text-xl font-light text-brand-green leading-relaxed">
+            India is home to many fruits with unique tastes, colours, aromas, and textures. Some are loved around the
+            world. Others are still waiting to be discovered. <br /><br />
+            Fruitlok brings these tropical flavours to you in a light, crisp, and easy-to-enjoy form
           </p>
 
           {/* Outline CTA button */}

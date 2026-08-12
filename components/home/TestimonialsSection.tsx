@@ -48,7 +48,7 @@ export default function TestimonialsSection() {
       {/* Green textured background */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/section-bg/section-bg-green.svg"
+          src="/section-bg/bg-green2.svg"
           alt=""
           fill
           className="object-cover object-center"
@@ -141,24 +141,36 @@ export default function TestimonialsSection() {
           </div>
         </div>
 
-        {/* Prev arrow - 2x bigger icon */}
+        {/* 3D Prev Button - Left Side */}
         <button
           onClick={prev}
           aria-label="Previous testimonial"
-          className="absolute left-6 top-1/2 -translate-y-1/2 z-20 w-24 h-24 rounded-full bg-transparent hover:bg-white/10 flex items-center justify-center text-white text-8xl font-light transition active:scale-95 select-none"
-          style={{ lineHeight: "0" }}
+          className="absolute left-6 top-1/2 -translate-y-1/2 z-20 group cursor-pointer focus:outline-none select-none"
         >
-          ‹
+          {/* Shadow layer */}
+          <span className="absolute inset-0 rounded-full bg-[#12470d] translate-y-1" />
+          {/* Face layer */}
+          <span className="relative flex w-14 h-14 rounded-full bg-white border-2 border-brand-green text-brand-green items-center justify-center transition-transform duration-150 ease-out group-hover:-translate-y-0.5 group-active:translate-y-1">
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M15 19l-7-7 7-7" />
+            </svg>
+          </span>
         </button>
 
-        {/* Next arrow - 2x bigger icon */}
+        {/* 3D Next Button - Right Side */}
         <button
           onClick={next}
           aria-label="Next testimonial"
-          className="absolute right-6 top-1/2 -translate-y-1/2 z-20 w-24 h-24 rounded-full bg-transparent hover:bg-white/10 flex items-center justify-center text-white text-8xl font-light transition active:scale-95 select-none"
-          style={{ lineHeight: "0" }}
+          className="absolute right-6 top-1/2 -translate-y-1/2 z-20 group cursor-pointer focus:outline-none select-none"
         >
-          ›
+          {/* Shadow layer */}
+          <span className="absolute inset-0 rounded-full bg-[#12470d] translate-y-1" />
+          {/* Face layer */}
+          <span className="relative flex w-14 h-14 rounded-full bg-white border-2 border-brand-green text-brand-green items-center justify-center transition-transform duration-150 ease-out group-hover:-translate-y-0.5 group-active:translate-y-1">
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M9 5l7 7-7 7" />
+            </svg>
+          </span>
         </button>
       </div>
     </section>

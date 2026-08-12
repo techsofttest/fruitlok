@@ -34,7 +34,7 @@ export default function CTASection() {
           id="cta-button"
           variant="filled"
           colorClass="text-brand-green"
-          textClass="text-white group-hover:text-brand-green"
+          textClass="text-white"
         >
           Get in Touch
         </JackfruitButton>

@@ -1,13 +1,88 @@
-// components/ui/HeroSection.tsx
+"use client";
+// components/home/HeroSection.tsx
+// Hero with animated sky background + full-screen product carousel.
+// Each slide: left = logo + product name (tile font, green/yellow + white stroke) +
+//             short description + buy button.
+//             right = product PNG from /public/hero/.
+
 import Image from "next/image";
+import { useEffect, useState, useCallback } from "react";
+import JackfruitButton from "@/components/ui/JackfruitButton";
+
+const PRODUCTS = [
+  {
+    id: "jackfruit-powder",
+    name: "Freeze-Dried Jackfruit Powder",
+    nameClass: "text-brand-yellow",
+    desc: "Intense tropical flavour. 100% natural. Shelf-stable.",
+    img: "/hero/Freeze-dried Jackfruit Powder 1.png",
+    imgAlt: "Freeze-dried Jackfruit Powder",
+  },
+  {
+    id: "mango-powder",
+    name: "Freeze-Dried Mango Powder",
+    nameClass: "text-brand-green",
+    desc: "Vibrant colour, tropical sweetness. MRL-tested every lot.",
+    img: "/hero/Freeze-dried Mango Powder 1.png",
+    imgAlt: "Freeze-dried Mango Powder",
+  },
+  {
+    id: "jackfruit-pieces",
+    name: "Freeze-Dried Jackfruit Slices",
+    nameClass: "text-brand-yellow",
+    desc: "Perfect crunch for cereals, snacks & confectionery.",
+    img: "/hero/Freeze-dried Jackfruit Pieces 1.png",
+    imgAlt: "Freeze-dried Jackfruit Pieces",
+  },
+  {
+    id: "mango-pieces",
+    name: "Freeze-Dried Mango Slices",
+    nameClass: "text-brand-green",
+    desc: "Packed with natural vitamins and genuine mango flavour.",
+    img: "/hero/Freeze-dried Mango Pieces 1.png",
+    imgAlt: "Freeze-dried Mango Pieces",
+  },
+];
+
+const INTERVAL = 4500; // ms per slide
 
 export default function HeroSection() {
-  return (
-    <section className="relative h-screen flex items-center justify-center overflow-hidden">
+  const [current, setCurrent] = useState(0);
+  const [animating, setAnimating] = useState(false);
 
-      {/* Animated sky background — wide image panning right-to-left */}
+  const goTo = useCallback(
+    (idx: number) => {
+      if (animating) return;
+      setAnimating(true);
+      setCurrent(idx);
+      setTimeout(() => setAnimating(false), 600);
+    },
+    [animating]
+  );
+
+  const next = useCallback(() => {
+    goTo((current + 1) % PRODUCTS.length);
+  }, [current, goTo]);
+
+  const prev = useCallback(() => {
+    goTo((current - 1 + PRODUCTS.length) % PRODUCTS.length);
+  }, [current, goTo]);
+
+  // Auto-advance
+  useEffect(() => {
+    const timer = setInterval(next, INTERVAL);
+    return () => clearInterval(timer);
+  }, [next]);
+
+  const product = PRODUCTS[current];
+
+  return (
+    <section
+      id="hero"
+      className="relative h-screen flex items-center justify-center overflow-hidden"
+    >
+      {/* ── Animated sky background ── */}
       <div className="absolute inset-0 z-0 overflow-hidden">
-        {/* We use a native <img> here so we can apply the CSS animation class freely */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/hero-section/sky-bg5.png"
@@ -17,36 +92,113 @@ export default function HeroSection() {
         />
       </div>
 
-      {/* Logo + description — top-centre */}
-      <div className="absolute top-0 inset-x-0 z-20 flex flex-col items-center pt-28 px-6 text-center">
-        <Image
-          src="/hero-section/logo.png"
-          alt="Fruitlok Flavours Logo"
-          width={290}
-          height={160}
-          className="h-auto"
-          priority
-        />
-        <p className="mt-4 font-flavours text-2xl md:text-3xl font-bold tracking-wide text-white max-w-[15rem]">
-          Freeze-Dried Kerala Tropical Fruit Powders.
-        </p>
-        <p className="mt-2 font-flavours text-lg md:text-xl tracking-widest text-white/80 max-w-[12rem]">
-          MRL-tested. Every lot.
-        </p>
+      {/* ── Product carousel content ── */}
+      <div className="relative z-20 w-full h-full flex items-center px-6 md:px-16 lg:px-24 pt-40 pb-24">
+        <div className="w-full max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8 md:gap-0">
+
+          {/* LEFT — text block */}
+          <div
+            key={product.id + "-text"}
+            className="flex-1 flex flex-col items-start gap-4 animate-fade-in-left"
+          >
+
+            {/* Product name — tile-style with thick white stroke, pure Tailwind */}
+            <h1
+              className={`
+                font-flavours font-extrabold leading-tight whitespace-pre-line
+                text-3xl md:text-4xl lg:text-7xl
+                [-webkit-text-stroke:5px_white]
+                [paint-order:stroke_fill]
+                ${product.nameClass}
+              `}
+            >
+              {product.name}
+            </h1>
+
+            {/* Short description */}
+            <p className="text-base md:text-lg text-white/90 font-semibold tracking-wide max-w-xs drop-shadow">
+              {product.desc}
+            </p>
+
+            {/* CTA */}
+            <div className="mt-2">
+              <JackfruitButton
+                id={`hero-cta-${product.id}`}
+                variant="filled"
+                colorClass="text-brand-green"
+                textClass="text-white"
+              >
+                Request a Sample
+              </JackfruitButton>
+            </div>
+          </div>
+
+          {/* RIGHT — product image */}
+          <div
+            key={product.id + "-img"}
+            className="flex-1 max-w-[50%] flex justify-center md:justify-end items-end animate-fade-in-right"
+          >
+            <Image
+              src={product.img}
+              alt={product.imgAlt}
+              width={520}
+              height={520}
+              className="w-[70vw] max-w-[480px] md:w-[42vw] h-auto object-contain drop-shadow-2xl"
+              priority
+            />
+          </div>
+        </div>
       </div>
 
-      {/* Foreground illustration — full width, pinned to bottom */}
-      <div className="absolute inset-x-0 bottom-0 z-10 w-full pointer-events-none">
-        <Image
-          src="/hero-section/foreground3.png"
-          alt="Fruitlok tropical fruit foreground"
-          width={1920}
-          height={600}
-          className="w-full h-auto object-cover object-bottom"
-          priority
-        />
+      {/* ── Slide indicators ── */}
+      <div className="absolute bottom-36 left-1/2 -translate-x-1/2 z-30 flex gap-3">
+        {PRODUCTS.map((p, i) => (
+          <button
+            key={p.id}
+            aria-label={`Go to ${p.imgAlt}`}
+            onClick={() => goTo(i)}
+            className={`h-2.5 rounded-full transition-all duration-300 ${i === current
+              ? "w-10 bg-brand-yellow shadow"
+              : "w-2.5 bg-white/50 hover:bg-white"
+              }`}
+          />
+        ))}
       </div>
 
+      {/* ── 3D Carousel Navigation Controls (Bottom Right) ── */}
+      <div className="absolute bottom-16 right-8 md:right-16 lg:right-24 z-30 flex gap-4">
+        {/* 3D Prev Button */}
+        <button
+          onClick={prev}
+          aria-label="Previous slide"
+          className="group cursor-pointer focus:outline-none select-none relative"
+        >
+          {/* Shadow layer */}
+          <span className="absolute inset-0 rounded-full bg-[#12470d] translate-y-1" />
+          {/* Face layer */}
+          <span className="relative flex w-12 h-12 rounded-full bg-white border-2 border-brand-green text-brand-green items-center justify-center transition-transform duration-150 ease-out group-hover:-translate-y-0.5 group-active:translate-y-1">
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M15 19l-7-7 7-7" />
+            </svg>
+          </span>
+        </button>
+
+        {/* 3D Next Button */}
+        <button
+          onClick={next}
+          aria-label="Next slide"
+          className="group cursor-pointer focus:outline-none select-none relative"
+        >
+          {/* Shadow layer */}
+          <span className="absolute inset-0 rounded-full bg-[#12470d] translate-y-1" />
+          {/* Face layer */}
+          <span className="relative flex w-12 h-12 rounded-full bg-white border-2 border-brand-green text-brand-green items-center justify-center transition-transform duration-150 ease-out group-hover:-translate-y-0.5 group-active:translate-y-1">
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M9 5l7 7-7 7" />
+            </svg>
+          </span>
+        </button>
+      </div>
     </section>
   );
 }

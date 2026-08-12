@@ -10,7 +10,7 @@ export default function JackfruitFeature() {
       {/* Section background image — same as AboutBanner */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/section-bg/section-bg.svg"
+          src="/section-bg/bg-yello2.svg"
           alt=""
           fill
           className="object-cover object-center"
@@ -64,7 +64,7 @@ export default function JackfruitFeature() {
             id="jackfruit-cta-btn"
             variant="filled"
             colorClass="text-brand-green"
-            textClass="text-white group-hover:text-brand-green"
+            textClass="text-white"
           >
             Explore Jackfruit Products
           </JackfruitButton>

@@ -56,10 +56,10 @@ export default function WhyUsSection() {
 
               {/* Card content */}
               <div className="pt-8">
-                <h3 className="font-flavours text-3xl font-bold mb-4 text-foreground">
+                <h3 className="font-flavours text-3xl font-bold mb-4 text-brand-green">
                   {reason.title}
                 </h3>
-                <p className="text-lg text-zinc-700 leading-relaxed">{reason.description}</p>
+                <p className="text-lg text-brand-green leading-relaxed">{reason.description}</p>
               </div>
             </div>
           ))}
@@ -70,7 +70,7 @@ export default function WhyUsSection() {
             id="why-us-cta-btn"
             variant="filled"
             colorClass="text-brand-green"
-            textClass="text-white group-hover:text-brand-green"
+            textClass="text-white"
           >
             Learn More
           </JackfruitButton>
