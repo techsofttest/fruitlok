@@ -1,5 +1,4 @@
-// components/home/AboutSection.tsx
-// Short about blurb with image on the left and text on the right.
+import Link from "next/link";
 import Image from "next/image";
 import JackfruitButton from "@/components/ui/JackfruitButton";
 
@@ -42,9 +41,11 @@ export default function AboutSection() {
 
           {/* Outline CTA button */}
           <div className="mt-8">
-            <JackfruitButton id="about-us-cta-btn">
-              About Fruitlok Flavours
-            </JackfruitButton>
+            <Link href="/about" className="inline-block">
+              <JackfruitButton id="about-us-cta-btn">
+                About Fruitlok Flavours
+              </JackfruitButton>
+            </Link>
           </div>
         </div>
 

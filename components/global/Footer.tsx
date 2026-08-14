@@ -69,10 +69,10 @@ export default function Footer() {
             Explore
           </h4>
           <nav className="flex flex-col gap-3 font-bold text-white">
-            <a href="#products" className="hover:underline hover:text-zinc-200 transition-colors">Our Products</a>
-            <a href="#about-intro" className="hover:underline hover:text-zinc-200 transition-colors">About Us</a>
-            <a href="#testimonials" className="hover:underline hover:text-zinc-200 transition-colors">Reviews</a>
-            <a href="#why-us" className="hover:underline hover:text-zinc-200 transition-colors">Why Choose Us</a>
+            <a href="/products" className="hover:underline hover:text-zinc-200 transition-colors">Our Products</a>
+            <a href="/about" className="hover:underline hover:text-zinc-200 transition-colors">About Us</a>
+            <a href="/#testimonials" className="hover:underline hover:text-zinc-200 transition-colors">Reviews</a>
+            <a href="/contact" className="hover:underline hover:text-zinc-200 transition-colors">Contact Us</a>
           </nav>
         </div>
 
@@ -84,21 +84,20 @@ export default function Footer() {
           <div className="flex flex-col gap-4 text-sm text-white font-bold">
             <div>
               <p className="text-xs uppercase tracking-wider text-white/70">Address</p>
-              <p className="mt-1">Fruitlok Flavours Pvt. Ltd.</p>
-              <p className="font-medium text-white/90">Industrial Development Area, Kochi</p>
-              <p className="font-medium text-white/90">Kerala, India - 682012</p>
+              <p className="mt-1 font-extrabold text-white">Fruitlok Flavours</p>
+              <p className="font-medium text-white/90">Kappany House, Varandarappilly P.O</p>
+              <p className="font-medium text-white/90">Amballur, Thrissur, Kerala, India</p>
             </div>
             <div>
               <p className="text-xs uppercase tracking-wider text-white/70">Email</p>
-              <a href="mailto:sales@fruitlokflavours.com" className="hover:underline hover:text-zinc-200 transition-colors">
-                sales@fruitlokflavours.com
+              <a href="mailto:info@fruitlok.com" className="hover:underline hover:text-zinc-200 transition-colors">
+                info@fruitlok.com
               </a>
             </div>
             <div>
               <p className="text-xs uppercase tracking-wider text-white/70">Phone</p>
-              <a href="tel:+914842345678" className="hover:underline hover:text-zinc-200 transition-colors">
-                +91 484 234 5678
-              </a>
+              <p className="font-medium text-white/90">+1 5194764300</p>
+              <p className="font-medium text-white/90">+91 9995030846</p>
             </div>
           </div>
         </div>

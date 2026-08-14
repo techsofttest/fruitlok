@@ -1,13 +1,14 @@
 // components/home/ProductsSection.tsx
 "use client";
 import React, { useRef } from "react";
-import Image from "next/image";
 import JackfruitButton from "@/components/ui/JackfruitButton";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
+import ProductCard from "@/components/product/ProductCard";
 
 // Import Swiper styles
 import "swiper/css";
+import Link from "next/link";
 
 const products = [
   {
@@ -66,7 +67,7 @@ export default function ProductsSection() {
   const swiperRef = useRef<any>(null);
 
   return (
-    <section id="products" className="relative bg-white text-foreground pt-36 pb-24 overflow-hidden">
+    <section id="products" className="relative bg-white text-foreground pt-12 pb-24 overflow-hidden">
       <div className="container mx-auto px-6">
 
         {/* Header Section */}
@@ -136,72 +137,18 @@ export default function ProductsSection() {
           >
             {products.map((product, index) => (
               <SwiperSlide key={index} className="!overflow-visible pt-32 -mt-32 pb-8">
-                <div
-                  style={{ backgroundColor: product.cardBg }}
-                  className="relative overflow-visible rounded-[2.5rem] p-6 pt-0 pb-5 flex flex-col justify-between transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl border border-black/5 h-[370px]"
-                >
-                  {/* Pattern Overlay on Card Background */}
-                  <div
-                    className="absolute inset-0 rounded-[2.5rem] opacity-[0.5] pointer-events-none mix-blend-overlay z-0"
-                    style={{
-                      backgroundImage: "url('/pattern/pattern.png')",
-                      backgroundSize: "cover",
-                      backgroundPosition: "center",
-                    }}
-                  />
-
-                  {/* Pocket/Envelope Panel Container with Card Background Color */}
-                  <div
-                    style={{ backgroundColor: product.panelBg }}
-                    className="relative -mx-6 h-48 rounded-t-[2.5rem] rounded-b-[2rem] mb-5 flex items-center justify-center overflow-visible transition-transform duration-500 group-hover:scale-[0.98] z-10"
-                  >
-                    {/* Black gradient overlay on the bottom to darken it naturally and avoid hardcoded gradients */}
-                    <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/25 to-transparent rounded-b-[2rem] pointer-events-none z-0" />
-
-                    {/* Product PNG Image - taller and wider, overflowing the entire card top */}
-                    <div className="absolute -top-32 bottom-2 left-1/2 -translate-x-1/2 w-60 z-10 transition-transform duration-500 ease-out group-hover:scale-105 group-hover:-translate-y-3">
-                      <Image
-                        src={product.image}
-                        alt={product.name}
-                        fill
-                        className="object-contain object-bottom"
-                        priority={index < 2}
-                      />
-                    </div>
-                  </div>
-
-                  {/* Product Details */}
-                  <div className="flex-grow flex flex-col items-center justify-center text-center px-4 text-white">
-                    {/* Star Ratings */}
-                    <div className="flex items-center gap-1.5 mb-2">
-                      <div className="flex text-white text-lg">
-                        {"★".repeat(Math.round(parseFloat(product.rating)))}
-                      </div>
-                      <span className="text-sm font-semibold text-white/80">
-                        ({product.reviews})
-                      </span>
-                    </div>
-
-                    {/* Name */}
-                    <h3 className="font-flavours text-2xl md:text-3xl font-extrabold text-white mb-2">
-                      {product.name}
-                    </h3>
-
-                    {/* Description */}
-                    <p className="text-xs md:text-sm font-medium text-white/90 line-clamp-3 max-w-sm">
-                      {product.description}
-                    </p>
-                  </div>
-                </div>
+                <ProductCard product={product} priority={index < 2} />
               </SwiperSlide>
             ))}
           </Swiper>
         </div>
 
         <div className="text-center mt-8">
-          <JackfruitButton id="explore-products-btn" variant="filled">
-            Explore All Products
-          </JackfruitButton>
+          <Link href="/products" className="inline-block">
+            <JackfruitButton id="explore-products-btn" variant="filled">
+              Explore All Products
+            </JackfruitButton>
+          </Link>
         </div>
       </div>
     </section>

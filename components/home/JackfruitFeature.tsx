@@ -28,14 +28,14 @@ export default function JackfruitFeature() {
       {/* Jackfruit PNG — left, taller than the section so it bleeds top & bottom */}
       <div
         className="absolute left-0 z-20 pointer-events-none"
-        style={{ width: "42%", height: "160%", top: "-35%" }}
+        style={{ width: "59%", height: "224%", top: "-66%" }}
       >
         <Image
-          src="/pngs/jack-fruit2.png"
+          src="/pngs/jack-fruit3.png"
           alt="Fresh Jackfruit"
           fill
           quality={100}
-          sizes="55vw"
+          sizes="80vw"
           className="object-contain object-left drop-shadow-2xl"
           priority
         />

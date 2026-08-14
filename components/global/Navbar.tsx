@@ -8,25 +8,46 @@
 // - 3D JackfruitButton CTA at the far right end (larger size, readable text, with strong CTA quote)
 
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import JackfruitButton from "@/components/ui/JackfruitButton";
 
 export default function Navbar() {
-  const handleLinkClick = (id: string) => {
+  const pathname = usePathname();
+  const router = useRouter();
+
+  const handleLinkClick = (id: string, path?: string) => {
+    if (path) {
+      router.push(path);
+      return;
+    }
+    if (pathname !== "/") {
+      router.push(`/#${id}`);
+      return;
+    }
     const element = document.getElementById(id);
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
     }
   };
 
+  const handleLogoClick = () => {
+    if (pathname !== "/") {
+      router.push("/");
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
   const navItems = [
-    { label: "Products", id: "products", hasDropdown: true },
-    { label: "Why Us", id: "why-us" },
-    { label: "About Us", id: "about-intro" },
+    { label: "Products", id: "products", path: "/products", hasDropdown: true },
+    { label: "Contact Us", id: "contact", path: "/contact" },
+    { label: "About Us", id: "about", path: "/about" },
     { label: "Reviews", id: "testimonials" },
   ];
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 py-4 px-6 md:px-12 bg-white shadow-md rounded-b-[2rem]">
+    <header className="fixed top-0 left-0 right-0 z-50 py-4 px-6 md:px-12 bg-white rounded-b-[2rem] border-b-2 border-zinc-200">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-6">
 
         {/* Left: Brand Logo */}
@@ -37,7 +58,7 @@ export default function Navbar() {
             width={170}
             height={128}
             className="h-16 md:h-20 w-auto cursor-pointer object-contain"
-            onClick={() => handleLinkClick("hero")}
+            onClick={handleLogoClick}
             priority
           />
         </div>
@@ -47,8 +68,8 @@ export default function Navbar() {
           {navItems.map((item) => (
             <button
               key={item.id}
-              onClick={() => handleLinkClick(item.id)}
-              className="flex items-center gap-1.5 font-flavours text-xl font-bold text-brand-green hover:opacity-85 transition-opacity focus:outline-none"
+              onClick={() => handleLinkClick(item.id, item.path)}
+              className="flex items-center gap-1.5 font-flavours text-xl font-bold text-brand-green hover:opacity-85 transition-opacity focus:outline-none cursor-pointer"
             >
               <span>{item.label}</span>
               {item.hasDropdown && (
