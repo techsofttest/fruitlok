@@ -46,7 +46,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
               {post.category}
             </span>
             <span className="text-xs text-zinc-500 font-medium">
-              {post.date} • {post.readTime}
+              {post.date}
             </span>
           </div>
 

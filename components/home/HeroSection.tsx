@@ -93,8 +93,8 @@ export default function HeroSection() {
       </div>
 
       {/* ── Product carousel content ── */}
-      <div className="relative z-20 w-full h-full flex items-center px-6 md:px-16 lg:px-24 pt-20 sm:pt-28 md:pt-40 pb-16 md:pb-24">
-        <div className="w-full max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6 md:gap-0">
+      <div className="relative z-20 w-full h-full flex items-center px-4 sm:px-6 md:px-16 lg:px-24 pt-16 sm:pt-24 md:pt-40 pb-16 md:pb-24">
+        <div className="w-full max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3 sm:gap-6 md:gap-0">
 
           {/* RIGHT — product image (ON TOP on mobile: order-1, on right on md+: order-2) */}
           <div
@@ -106,7 +106,7 @@ export default function HeroSection() {
               alt={product.imgAlt}
               width={520}
               height={520}
-              className="w-[38vw] sm:w-[45vw] max-w-[480px] md:w-[42vw] h-auto object-contain drop-shadow-2xl"
+              className="w-[58vw] max-w-[260px] sm:w-[45vw] md:w-[42vw] max-w-[480px] h-auto object-contain drop-shadow-2xl"
               priority
             />
           </div>
@@ -121,8 +121,8 @@ export default function HeroSection() {
             <h1
               className={`
                 font-flavours font-extrabold leading-tight whitespace-pre-line
-                text-2xl sm:text-4xl lg:text-7xl
-                [-webkit-text-stroke:2px_white] sm:[-webkit-text-stroke:3.5px_white] lg:[-webkit-text-stroke:5px_white]
+                text-3xl sm:text-5xl lg:text-7xl
+                [-webkit-text-stroke:2.5px_white] sm:[-webkit-text-stroke:4px_white] lg:[-webkit-text-stroke:5px_white]
                 [paint-order:stroke_fill]
                 ${product.nameClass}
               `}
@@ -131,7 +131,7 @@ export default function HeroSection() {
             </h1>
 
             {/* Short description */}
-            <p className="text-xs sm:text-base md:text-lg text-white/90 font-semibold tracking-wide max-w-xs drop-shadow">
+            <p className="text-sm sm:text-base md:text-lg text-white/90 font-semibold tracking-wide max-w-xs sm:max-w-md drop-shadow">
               {product.desc}
             </p>
 
@@ -142,7 +142,7 @@ export default function HeroSection() {
                 variant="filled"
                 size="sm"
                 colorClass="text-brand-green"
-                textClass="text-white text-xs sm:text-base"
+                textClass="text-white text-sm sm:text-base font-semibold"
               >
                 Request a Sample
               </JackfruitButton>

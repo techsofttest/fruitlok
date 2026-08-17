@@ -62,12 +62,12 @@ export default function JackfruitFeature() {
       {/* ── MOBILE VIEW (Jackfruit on top overlapping top, content below) ── */}
       <div className="md:hidden relative z-30 py-12 px-6 flex flex-col items-center justify-start text-center">
         {/* Jackfruit PNG — top overlapping */}
-        <div className="relative w-[75%] sm:w-[60%] h-[220px] sm:h-[280px] -mt-16 sm:-mt-24 mb-4 z-20 pointer-events-none">
+        <div className="relative w-[95%] sm:w-[75%] h-[320px] sm:h-[380px] -mt-24 sm:-mt-28 mb-2 z-20 pointer-events-none">
           <Image
             src="/pngs/jack-fruit3.png"
             alt="Fresh Jackfruit"
             fill
-            sizes="75vw"
+            sizes="95vw"
             className="object-contain object-center drop-shadow-2xl"
             priority
           />

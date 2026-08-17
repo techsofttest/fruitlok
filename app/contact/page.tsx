@@ -2,7 +2,7 @@ import React from "react";
 import Image from "next/image";
 import SectionWaveDivider from "@/components/ui/SectionWaveDivider";
 import JackfruitButton from "@/components/ui/JackfruitButton";
-import CTASection from "@/components/home/CTASection";
+import PageHeroBanner from "@/components/global/PageHeroBanner";
 
 export const metadata = {
   title: "Contact Us | Fruitlok Flavours",
@@ -13,32 +13,12 @@ export const metadata = {
 export default function ContactPage() {
   return (
     <main className="flex flex-col flex-1 pt-14 md:pt-24 bg-white text-zinc-950">
-      {/* Hero Banner (Same design system as Products Listing page, font-semibold max) */}
-      <section className="relative w-full py-12 sm:py-16 md:py-24 overflow-hidden bg-brand-green text-center text-white">
-        {/* Animated panning sky or tropical pattern overlay */}
-        <div className="absolute inset-0 z-0 opacity-20">
-          <Image
-            src="/section-bg/bg-green2.svg"
-            alt=""
-            fill
-            className="object-cover object-center"
-            priority
-            aria-hidden="true"
-          />
-        </div>
-
-        <div className="relative z-10 max-w-4xl mx-auto px-6">
-          <p className="text-sm font-semibold uppercase tracking-[0.25em] text-white/80 mb-3">
-            Get In Touch
-          </p>
-          <h1 className="font-flavours text-5xl md:text-7xl font-semibold tracking-tight">
-            We’d Love To Hear From You
-          </h1>
-          <p className="mt-4 text-lg md:text-xl font-medium text-white/90 max-w-2xl mx-auto">
-            Have questions about our freeze-dried fruit solutions, custom mesh sizes, or wholesale sample orders? Reach out to our team directly.
-          </p>
-        </div>
-      </section>
+      {/* Hero Banner Component */}
+      <PageHeroBanner
+        tagline="Get In Touch"
+        title="We’d Love To Hear From You"
+        description="Have questions about our freeze-dried fruit solutions, custom mesh sizes, or wholesale sample orders? Reach out to our team directly."
+      />
 
       {/* Organic Wave Divider */}
       <SectionWaveDivider fill="#ffffff" overlap={60} />

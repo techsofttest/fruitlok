@@ -184,17 +184,18 @@ export default function Navbar() {
         </div>
 
         {/* Right: CTA Button & Mobile Menu Toggle */}
-        <div className="flex items-center gap-3">
-          <div className="hidden sm:block">
+        <div className="flex items-center gap-1.5 sm:gap-3">
+          <div className="block">
             <JackfruitButton
               variant="filled"
               size="sm"
               colorClass="text-brand-green"
-              textClass="text-white text-xs sm:text-sm md:text-base tracking-wide px-4"
+              textClass="text-white text-[11px] sm:text-sm md:text-base tracking-wide"
               onClick={() => handleLinkClick("contact", "/contact")}
+              className="px-5 sm:px-8"
             >
-              <span className="inline-flex flex-row items-center gap-1.5 whitespace-nowrap">
-                <svg className="w-4 h-4 text-white shrink-0 inline-block" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+              <span className="inline-flex flex-row items-center gap-1 sm:gap-1.5 whitespace-nowrap">
+                <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white shrink-0 inline-block" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
                 </svg>
                 <span>Order Samples!</span>

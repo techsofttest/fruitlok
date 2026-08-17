@@ -169,7 +169,7 @@ export default function JackfruitButton({
 
       {/* ── Text & Icon travels with the face ── */}
       <span
-        className={`relative z-10 inline-flex flex-row items-center justify-center gap-1.5 whitespace-nowrap transition-colors duration-500 ease-out ${textClass || defaultTextClass}`}
+        className={`relative z-10 w-full inline-flex flex-row items-center justify-center gap-1.5 whitespace-nowrap text-center transition-colors duration-500 ease-out ${textClass || defaultTextClass}`}
         style={faceStyle}
       >
         {children}
