@@ -30,17 +30,17 @@ export default function OtherProductsCarousel({
     <section className="relative bg-white text-foreground py-16 overflow-hidden">
       <div className="container mx-auto px-6">
         {/* Header Section */}
-        <div className="text-center mb-16">
-          <p className="text-sm font-bold uppercase tracking-[0.25em] text-brand-green mb-3">
+        <div className="text-center mb-12 sm:mb-16">
+          <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.25em] text-brand-green mb-3">
             {subtitle}
           </p>
-          <h2 className="font-flavours text-brand-green text-4xl md:text-5xl font-bold tracking-tight">
+          <h2 className="font-flavours text-brand-green text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight">
             {title}
           </h2>
         </div>
 
         {/* Swiper Container with 3D nav buttons */}
-        <div className="max-w-6xl mx-auto px-12 md:px-16 relative overflow-visible pt-16">
+        <div className="max-w-6xl mx-auto px-4 sm:px-12 md:px-16 relative overflow-visible pt-16">
           {/* 3D Prev Button */}
           <button
             onClick={() => swiperRef.current?.slidePrev()}

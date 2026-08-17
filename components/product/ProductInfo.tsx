@@ -50,12 +50,12 @@ export default function ProductInfo({ product }: ProductInfoProps) {
   ];
 
   return (
-    <div className="p-8 md:p-12 lg:p-16 space-y-8 flex flex-col justify-center">
+    <div className="p-6 sm:p-8 md:p-12 lg:p-16 space-y-6 sm:space-y-8 flex flex-col justify-center">
       <div>
-        <p className="text-sm font-bold uppercase tracking-[0.25em] text-brand-green mb-2">
+        <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.25em] text-brand-green mb-2">
           {product.tagline}
         </p>
-        <h1 className="font-flavours text-4xl md:text-5xl font-extrabold text-brand-green leading-tight mb-3">
+        <h1 className="font-flavours text-3xl sm:text-4xl md:text-5xl font-extrabold text-brand-green leading-tight mb-3">
           {product.name}
         </h1>
 

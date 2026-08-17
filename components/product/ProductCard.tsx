@@ -53,6 +53,7 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
               src={product.image}
               alt={product.name}
               fill
+              sizes="(max-width: 768px) 100vw, 300px"
               className="object-contain object-bottom"
               priority={priority}
             />

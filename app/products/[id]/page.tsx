@@ -31,9 +31,9 @@ export default async function ProductDetailPage({ params }: PageProps) {
   }
 
   return (
-    <main className="flex flex-col flex-1 pt-24 bg-white">
+    <main className="flex flex-col flex-1 pt-14 md:pt-24 bg-white max-w-full">
       {/* 50/50 Screen Split Layout */}
-      <div className="w-full">
+      <div className="w-full max-w-full">
         <div className="grid grid-cols-1 lg:grid-cols-2 items-start">
           {/* Left Sticky Gallery Column */}
           <ProductGallery product={product} />

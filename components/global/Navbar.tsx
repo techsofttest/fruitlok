@@ -1,22 +1,24 @@
 "use client";
 // components/global/Navbar.tsx
-// Redesigned navigation header matching the requested layout:
-// - Fully white background with rounded bottom corners (rounded-b-[2rem])
-// - Logo on the left end (increased size)
-// - Menu links (all text brand green, chevron only for Products, chevron is brand green and fully visible)
-// - 3D Search Bar matching the 3D button feel
-// - 3D JackfruitButton CTA at the far right end (larger size, readable text, with strong CTA quote)
+// Fully responsive navigation header with Products mega-dropdown
 
+import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { products } from "@/lib/products";
 import JackfruitButton from "@/components/ui/JackfruitButton";
 
 export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [productsDropdownOpen, setProductsDropdownOpen] = useState(false);
+  const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
 
   const handleLinkClick = (id: string, path?: string) => {
+    setMobileMenuOpen(false);
+    setProductsDropdownOpen(false);
     if (path) {
       router.push(path);
       return;
@@ -32,6 +34,8 @@ export default function Navbar() {
   };
 
   const handleLogoClick = () => {
+    setMobileMenuOpen(false);
+    setProductsDropdownOpen(false);
     if (pathname !== "/") {
       router.push("/");
     } else {
@@ -43,12 +47,13 @@ export default function Navbar() {
     { label: "Products", id: "products", path: "/products", hasDropdown: true },
     { label: "Contact Us", id: "contact", path: "/contact" },
     { label: "About Us", id: "about", path: "/about" },
-    { label: "Reviews", id: "testimonials" },
+    { label: "Reviews", id: "testimonials", path: "/reviews" },
+    { label: "Blogs", id: "blogs", path: "/blogs" },
   ];
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 py-4 px-6 md:px-12 bg-white rounded-b-[2rem] border-b-2 border-zinc-200">
-      <div className="max-w-7xl mx-auto flex items-center justify-between gap-6">
+    <header className="fixed top-0 left-0 right-0 z-50 py-3 md:py-4 px-4 sm:px-6 md:px-12 bg-white rounded-b-[1.5rem] md:rounded-b-[2rem] border-b-2 border-zinc-200">
+      <div className="max-w-7xl mx-auto flex items-center justify-between gap-3 md:gap-6">
 
         {/* Left: Brand Logo */}
         <div className="flex items-center">
@@ -57,52 +62,115 @@ export default function Navbar() {
             alt="Fruitlok Flavours Logo"
             width={170}
             height={128}
-            className="h-16 md:h-20 w-auto cursor-pointer object-contain"
+            className="h-12 sm:h-14 md:h-20 w-auto cursor-pointer object-contain"
             onClick={handleLogoClick}
             priority
           />
         </div>
 
-        {/* Middle-Left: Navigation Links */}
+        {/* Middle-Left: Navigation Links (Desktop) */}
         <nav className="hidden lg:flex items-center gap-6">
-          {navItems.map((item) => (
-            <button
-              key={item.id}
-              onClick={() => handleLinkClick(item.id, item.path)}
-              className="flex items-center gap-1.5 font-flavours text-xl font-bold text-brand-green hover:opacity-85 transition-opacity focus:outline-none cursor-pointer"
-            >
-              <span>{item.label}</span>
-              {item.hasDropdown && (
-                <svg
-                  className="w-5 h-5 text-brand-green mt-0.5"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="3.5"
-                  viewBox="0 0 24 24"
+          {navItems.map((item) => {
+            if (item.hasDropdown) {
+              return (
+                <div
+                  key={item.id}
+                  className="relative"
+                  onMouseEnter={() => setProductsDropdownOpen(true)}
+                  onMouseLeave={() => setProductsDropdownOpen(false)}
                 >
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-                </svg>
-              )}
-            </button>
-          ))}
+                  <button
+                    onClick={() => handleLinkClick(item.id, item.path)}
+                    className="flex items-center gap-1.5 font-flavours text-lg xl:text-xl font-bold text-brand-green hover:opacity-85 transition-opacity focus:outline-none cursor-pointer py-2"
+                  >
+                    <span>{item.label}</span>
+                    <svg
+                      className={`w-4 h-4 xl:w-5 xl:h-5 text-brand-green mt-0.5 transition-transform duration-200 ${productsDropdownOpen ? "rotate-180" : ""
+                        }`}
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="3.5"
+                      viewBox="0 0 24 24"
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                    </svg>
+                  </button>
+
+                  {/* Mega Dropdown Panel */}
+                  {productsDropdownOpen && (
+                    <div className="absolute top-full -left-4 w-[540px] bg-white border border-zinc-200 rounded-3xl p-5 shadow-xl z-50 animate-fade-in space-y-4">
+                      <div className="flex items-center justify-between pb-3 border-b border-zinc-100">
+                        <p className="text-xs font-bold uppercase tracking-wider text-zinc-500">
+                          Our Products
+                        </p>
+                        <Link
+                          href="/products"
+                          onClick={() => setProductsDropdownOpen(false)}
+                          className="text-xs font-semibold text-brand-green hover:underline flex items-center gap-1"
+                        >
+                          View All Products <span>&rarr;</span>
+                        </Link>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-3">
+                        {products.map((prod) => (
+                          <Link
+                            key={prod.id}
+                            href={`/products/${prod.id}`}
+                            onClick={() => setProductsDropdownOpen(false)}
+                            className="flex items-center gap-3 p-2 rounded-2xl hover:bg-zinc-50 border border-transparent transition-all group/item"
+                          >
+                            <div className="relative w-12 h-12 flex-shrink-0 flex items-center justify-center">
+                              <Image
+                                src={prod.image}
+                                alt={prod.name}
+                                fill
+                                sizes="50px"
+                                className="object-contain group-hover/item:scale-105 transition-transform"
+                              />
+                            </div>
+                            <div className="flex-1 min-w-0">
+                              <p className="font-flavours font-semibold text-brand-green text-md leading-tight truncate group-hover/item:text-brand-yellow transition-colors">
+                                {prod.name}
+                              </p>
+                              <p className="text-[11px] text-zinc-500 font-medium truncate mt-0.5">
+                                {prod.description}
+                              </p>
+                            </div>
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            }
+
+            return (
+              <button
+                key={item.id}
+                onClick={() => handleLinkClick(item.id, item.path)}
+                className="flex items-center gap-1.5 font-flavours text-lg xl:text-xl font-bold text-brand-green hover:opacity-85 transition-opacity focus:outline-none cursor-pointer"
+              >
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
         </nav>
 
-        {/* Middle-Right: 3D Search Bar */}
+        {/* Middle-Right: 3D Search Bar (Desktop / Tablet) */}
         <div className="flex-1 max-w-xs mx-2 hidden md:block">
           <div className="relative group/search pb-1">
-            {/* 3D Depth Layer (Shadow) — Reduced to 4px depth, brand-yellow */}
-            <div className="absolute inset-0 top-1 left-0.5 w-full h-full bg-brand-yellow rounded-full z-0 pointer-events-none" />
-
-            {/* Input Face Layer — Thinner green border, translates less (0.5) */}
+            <div className="absolute inset-0 top-1 left-2 w-full h-full bg-brand-yellow rounded-full z-0 pointer-events-none" />
             <div className="relative z-10 w-full transition-transform duration-100 ease-out active:translate-y-0.5 focus-within:translate-y-0.5">
               <input
                 type="text"
                 placeholder="Search tropical ingredients..."
-                className="w-full bg-white border-2 border-brand-green rounded-full py-2.5 pl-12 pr-4 text-sm font-sans font-bold focus:outline-none transition-colors text-zinc-900 placeholder-brand-green/75"
+                className="w-full bg-white border-2 border-brand-green rounded-full py-2 px-10 sm:pl-11 pr-4 text-xs sm:text-sm font-sans font-bold focus:outline-none transition-colors text-zinc-900 placeholder-brand-green/75"
               />
-              <div className="absolute left-4 top-1/2 -translate-y-1/2 text-brand-green">
+              <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-green">
                 <svg
-                  className="w-5 h-5"
+                  className="w-4 h-4 sm:w-5 sm:h-5"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="3"
@@ -115,20 +183,148 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* Right: Larger CTA Button with high-impact quote */}
-        <div className="flex items-center">
-          <JackfruitButton
-            variant="filled"
-            size="md"
-            colorClass="text-brand-green"
-            textClass="text-white text-base tracking-wide"
-            onClick={() => handleLinkClick("cta-button")}
+        {/* Right: CTA Button & Mobile Menu Toggle */}
+        <div className="flex items-center gap-3">
+          <div className="hidden sm:block">
+            <JackfruitButton
+              variant="filled"
+              size="sm"
+              colorClass="text-brand-green"
+              textClass="text-white text-xs sm:text-sm md:text-base tracking-wide px-4"
+              onClick={() => handleLinkClick("contact", "/contact")}
+            >
+              <span className="inline-flex flex-row items-center gap-1.5 whitespace-nowrap">
+                <svg className="w-4 h-4 text-white shrink-0 inline-block" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
+                </svg>
+                <span>Order Samples!</span>
+              </span>
+            </JackfruitButton>
+          </div>
+
+          {/* Hamburger Menu Toggle (Mobile & Tablet) */}
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="lg:hidden p-2 text-brand-green focus:outline-none cursor-pointer"
+            aria-label="Toggle navigation menu"
           >
-            Order Free Samples!
-          </JackfruitButton>
+            {mobileMenuOpen ? (
+              <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            ) : (
+              <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            )}
+          </button>
         </div>
 
       </div>
+
+      {/* Mobile Navigation Drawer */}
+      {mobileMenuOpen && (
+        <div className="lg:hidden pt-4 pb-6 px-4 border-t border-zinc-100 mt-3 space-y-4 bg-white rounded-b-[1.5rem] max-h-[80vh] overflow-y-auto">
+          <nav className="flex flex-col gap-3">
+            {/* Products with Collapsible Mobile List */}
+            <div>
+              <button
+                onClick={() => setMobileProductsOpen(!mobileProductsOpen)}
+                className="w-full flex items-center justify-between font-flavours text-xl font-bold text-brand-green py-1"
+              >
+                <span>Products</span>
+                <svg
+                  className={`w-5 h-5 text-brand-green transition-transform ${mobileProductsOpen ? "rotate-180" : ""
+                    }`}
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  viewBox="0 0 24 24"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                </svg>
+              </button>
+
+              {mobileProductsOpen && (
+                <div className="pl-3 pt-2 space-y-2.5 border-l-2 border-brand-green/20 my-2">
+                  {products.map((prod) => (
+                    <Link
+                      key={prod.id}
+                      href={`/products/${prod.id}`}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="flex items-center gap-3 p-1.5 rounded-xl hover:bg-zinc-50"
+                    >
+                      <div className="relative w-8 h-8 flex-shrink-0">
+                        <Image
+                          src={prod.image}
+                          alt={prod.name}
+                          fill
+                          sizes="35px"
+                          className="object-contain"
+                        />
+                      </div>
+                      <span className="text-sm font-semibold text-zinc-800">
+                        {prod.name}
+                      </span>
+                    </Link>
+                  ))}
+                  <Link
+                    href="/products"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="block text-xs font-bold text-brand-green pt-1 hover:underline"
+                  >
+                    View All Products &rarr;
+                  </Link>
+                </div>
+              )}
+            </div>
+
+            {/* Other Nav Items */}
+            <button
+              onClick={() => handleLinkClick("contact", "/contact")}
+              className="text-left font-flavours text-xl font-bold text-brand-green py-1 hover:text-brand-yellow transition-colors"
+            >
+              Contact Us
+            </button>
+            <button
+              onClick={() => handleLinkClick("about", "/about")}
+              className="text-left font-flavours text-xl font-bold text-brand-green py-1 hover:text-brand-yellow transition-colors"
+            >
+              About Us
+            </button>
+            <button
+              onClick={() => handleLinkClick("testimonials", "/reviews")}
+              className="text-left font-flavours text-xl font-bold text-brand-green py-1 hover:text-brand-yellow transition-colors"
+            >
+              Reviews
+            </button>
+            <button
+              onClick={() => handleLinkClick("blogs", "/blogs")}
+              className="text-left font-flavours text-xl font-bold text-brand-green py-1 hover:text-brand-yellow transition-colors"
+            >
+              Blogs
+            </button>
+          </nav>
+
+          <div className="pt-2 sm:hidden">
+            <JackfruitButton
+              variant="filled"
+              size="sm"
+              colorClass="text-brand-green"
+              textClass="text-white text-sm"
+              onClick={() => handleLinkClick("contact", "/contact")}
+              className="w-full"
+            >
+              <span className="inline-flex flex-row items-center justify-center gap-1.5 whitespace-nowrap">
+                <svg className="w-4 h-4 text-white shrink-0 inline-block" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
+                </svg>
+                <span>Order Samples!</span>
+              </span>
+            </JackfruitButton>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

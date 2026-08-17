@@ -1,11 +1,13 @@
 // components/global/Footer.tsx
 import Image from "next/image";
+import Link from "next/link";
+import { products } from "@/lib/products";
 
 export default function Footer() {
   return (
     <footer className="bg-brand-green text-white">
       {/* Upper footer grid */}
-      <div className="container mx-auto px-6 py-16 grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-16">
+      <div className="container mx-auto px-6 py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-16">
 
         {/* Column 1: Branding & Social Icons */}
         <div className="flex flex-col gap-6 items-center md:items-start text-center md:text-left">
@@ -15,14 +17,15 @@ export default function Footer() {
               alt="Fruitlok Flavours Logo"
               width={160}
               height={138}
-              className="brightness-0 invert"
+              style={{ width: "auto", height: "auto" }}
+              className="brightness-0 invert max-h-[80px]"
             />
           </div>
           <p className="text-sm text-white max-w-xs leading-relaxed font-medium">
             Premium freeze-dried tropical fruit ingredients — from the heart of Kerala to the world. Sourced responsibly, processed with care.
           </p>
 
-          {/* Big Social Media Icons (2x bigger: w-24 h-24 wrapper, w-12 h-12 SVGs) */}
+          {/* Big Social Media Icons */}
           <div className="flex items-center gap-6 mt-4">
             {/* LinkedIn */}
             <a
@@ -71,12 +74,31 @@ export default function Footer() {
           <nav className="flex flex-col gap-3 font-bold text-white">
             <a href="/products" className="hover:underline hover:text-zinc-200 transition-colors">Our Products</a>
             <a href="/about" className="hover:underline hover:text-zinc-200 transition-colors">About Us</a>
-            <a href="/#testimonials" className="hover:underline hover:text-zinc-200 transition-colors">Reviews</a>
+            <a href="/reviews" className="hover:underline hover:text-zinc-200 transition-colors">Reviews</a>
+            <a href="/blogs" className="hover:underline hover:text-zinc-200 transition-colors">Blogs &amp; Insights</a>
             <a href="/contact" className="hover:underline hover:text-zinc-200 transition-colors">Contact Us</a>
           </nav>
         </div>
 
-        {/* Column 3: Contact Details */}
+        {/* Column 3: Products List */}
+        <div className="flex flex-col items-center md:items-start text-center md:text-left gap-6">
+          <h4 className="font-flavours text-2xl font-extrabold text-white">
+            Products
+          </h4>
+          <nav className="flex flex-col gap-3 font-bold text-white text-sm">
+            {products.map((prod) => (
+              <Link
+                key={prod.id}
+                href={`/products/${prod.id}`}
+                className="hover:underline hover:text-zinc-200 transition-colors"
+              >
+                {prod.name}
+              </Link>
+            ))}
+          </nav>
+        </div>
+
+        {/* Column 4: Contact Details */}
         <div className="flex flex-col items-center md:items-start text-center md:text-left gap-6">
           <h4 className="font-flavours text-2xl font-extrabold text-white">
             Contact Details
@@ -110,11 +132,6 @@ export default function Footer() {
           <p>© {new Date().getFullYear()} Fruitlok Flavours. All rights reserved.</p>
           <div className="flex items-center gap-2">
             <span className="text-white">From the Heart of Kerala</span>
-            {/* <span className="inline-block text-white" aria-hidden="true">
-              <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12,2A1,1 0 0,1 13,3C13,5.1 11.83,6.93 10.12,7.91C12,8 13.91,7.5 15.35,6.5C16.83,5.5 17.75,4 17.75,2.25A1,1 0 0,1 18.75,1.25A1,1 0 0,1 19.75,2.25C19.75,4.75 18.45,7 16.35,8.25C18.25,8.45 20.25,8 21.75,7A1,1 0 0,1 23,8.5A1,1 0 0,1 21.75,10C19.5,11.5 16.5,12 13.75,11.5L13.75,22H10.25L10.25,11.5C7.5,12 4.5,11.5 2.25,10A1,1 0 0,1 1,8.5C1,7.67 1.67,7 2.5,7C4,8 6,8.45 7.9,8.25C5.8,7 4.5,4.75 4.5,2.25A1,1 0 0,1 5.5,1.25A1,1 0 0,1 6.5,2.25C6.5,4 7.42,5.5 8.9,6.5C10.34,7.5 12.25,8 14.13,7.91C12.42,6.93 11.25,5.1 11.25,3A1,1 0 0,1 12,2Z"/>
-              </svg>
-            </span> */}
           </div>
         </div>
       </div>

@@ -79,7 +79,7 @@ export default function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative h-screen flex items-center justify-center overflow-hidden"
+      className="relative h-[600px] sm:h-[800px] md:h-screen flex items-center justify-center overflow-hidden"
     >
       {/* ── Animated sky background ── */}
       <div className="absolute inset-0 z-0 overflow-hidden">
@@ -93,21 +93,36 @@ export default function HeroSection() {
       </div>
 
       {/* ── Product carousel content ── */}
-      <div className="relative z-20 w-full h-full flex items-center px-6 md:px-16 lg:px-24 pt-40 pb-24">
-        <div className="w-full max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8 md:gap-0">
+      <div className="relative z-20 w-full h-full flex items-center px-6 md:px-16 lg:px-24 pt-20 sm:pt-28 md:pt-40 pb-16 md:pb-24">
+        <div className="w-full max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6 md:gap-0">
 
-          {/* LEFT — text block */}
+          {/* RIGHT — product image (ON TOP on mobile: order-1, on right on md+: order-2) */}
+          <div
+            key={product.id + "-img"}
+            className="order-1 md:order-2 flex-1 w-full md:max-w-[50%] flex justify-center md:justify-end items-center md:items-end animate-fade-in-right"
+          >
+            <Image
+              src={product.img}
+              alt={product.imgAlt}
+              width={520}
+              height={520}
+              className="w-[38vw] sm:w-[45vw] max-w-[480px] md:w-[42vw] h-auto object-contain drop-shadow-2xl"
+              priority
+            />
+          </div>
+
+          {/* LEFT — text block (BELOW image on mobile: order-2, on left on md+: order-1) */}
           <div
             key={product.id + "-text"}
-            className="flex-1 flex flex-col items-start gap-4 animate-fade-in-left"
+            className="order-2 md:order-1 flex-1 flex flex-col items-center md:items-start text-center md:text-left gap-2 sm:gap-3 md:gap-4 animate-fade-in-left"
           >
 
-            {/* Product name — tile-style with thick white stroke, pure Tailwind */}
+            {/* Product name — tile-style with thick white stroke, responsive */}
             <h1
               className={`
                 font-flavours font-extrabold leading-tight whitespace-pre-line
-                text-3xl md:text-4xl lg:text-7xl
-                [-webkit-text-stroke:5px_white]
+                text-2xl sm:text-4xl lg:text-7xl
+                [-webkit-text-stroke:2px_white] sm:[-webkit-text-stroke:3.5px_white] lg:[-webkit-text-stroke:5px_white]
                 [paint-order:stroke_fill]
                 ${product.nameClass}
               `}
@@ -116,57 +131,44 @@ export default function HeroSection() {
             </h1>
 
             {/* Short description */}
-            <p className="text-base md:text-lg text-white/90 font-semibold tracking-wide max-w-xs drop-shadow">
+            <p className="text-xs sm:text-base md:text-lg text-white/90 font-semibold tracking-wide max-w-xs drop-shadow">
               {product.desc}
             </p>
 
             {/* CTA */}
-            <div className="mt-2">
+            <div className="mt-1 md:mt-2">
               <JackfruitButton
                 id={`hero-cta-${product.id}`}
                 variant="filled"
+                size="sm"
                 colorClass="text-brand-green"
-                textClass="text-white"
+                textClass="text-white text-xs sm:text-base"
               >
                 Request a Sample
               </JackfruitButton>
             </div>
           </div>
 
-          {/* RIGHT — product image */}
-          <div
-            key={product.id + "-img"}
-            className="flex-1 max-w-[50%] flex justify-center md:justify-end items-end animate-fade-in-right"
-          >
-            <Image
-              src={product.img}
-              alt={product.imgAlt}
-              width={520}
-              height={520}
-              className="w-[70vw] max-w-[480px] md:w-[42vw] h-auto object-contain drop-shadow-2xl"
-              priority
-            />
-          </div>
         </div>
       </div>
 
       {/* ── Slide indicators ── */}
-      <div className="absolute bottom-36 left-1/2 -translate-x-1/2 z-30 flex gap-3">
+      <div className="absolute bottom-20 md:bottom-36 left-1/2 -translate-x-1/2 z-30 flex gap-2.5 sm:gap-3">
         {PRODUCTS.map((p, i) => (
           <button
             key={p.id}
             aria-label={`Go to ${p.imgAlt}`}
             onClick={() => goTo(i)}
-            className={`h-2.5 rounded-full transition-all duration-300 ${i === current
-              ? "w-10 bg-brand-yellow shadow"
-              : "w-2.5 bg-white/50 hover:bg-white"
+            className={`h-2 sm:h-2.5 rounded-full transition-all duration-300 ${i === current
+              ? "w-8 sm:w-10 bg-brand-yellow shadow"
+              : "w-2 sm:w-2.5 bg-white/50 hover:bg-white"
               }`}
           />
         ))}
       </div>
 
       {/* ── 3D Carousel Navigation Controls (Bottom Right) ── */}
-      <div className="absolute bottom-16 right-8 md:right-16 lg:right-24 z-30 flex gap-4">
+      <div className="absolute bottom-5 md:bottom-16 right-4 sm:right-8 md:right-16 lg:right-24 z-30 flex gap-3 md:gap-4">
         {/* 3D Prev Button */}
         <button
           onClick={prev}

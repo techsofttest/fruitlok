@@ -13,7 +13,6 @@ export default function AboutSection() {
             src="/about/about2.png"
             alt="Fruitlok Flavours Sourcing"
             fill
-            quality={100}
             sizes="(max-width: 768px) 100vw, 500px"
             className="object-cover"
             priority

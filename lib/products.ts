@@ -30,8 +30,8 @@ export const products: Product[] = [
     detailedDescription: "Harvested at peak ripeness from Kerala's tropical groves and freeze-dried within hours, our jackfruit powder delivers bold, authentic flavour with zero additives. Perfect for food manufacturing, baking, health shakes, and confectionery, it retains all the dietary fiber and natural sweetness of fresh jackfruit.",
     image: "/product/Freeze-dried Jackfruit Powder.png",
     additionalImages: [
-      "/product/Freeze-dried Jackfruit Powder.png",
       "/hero/Freeze-dried Jackfruit Powder 1.png",
+      "/product/Freeze-dried Jackfruit Powder.png",
       "/pngs/jack-fruit3.png",
     ],
     cardBg: "#218018",

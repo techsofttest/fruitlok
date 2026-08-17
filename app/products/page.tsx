@@ -12,9 +12,9 @@ export const metadata = {
 
 export default function ProductsPage() {
   return (
-    <main className="flex flex-col flex-1 pt-24 bg-white text-foreground">
+    <main className="flex flex-col flex-1 pt-14 md:pt-24 bg-white text-foreground">
       {/* Product Hero Banner */}
-      <section className="relative w-full py-20 md:py-24 overflow-hidden bg-brand-green text-center text-white">
+      <section className="relative w-full py-12 sm:py-16 md:py-24 overflow-hidden bg-brand-green text-center text-white">
         {/* Animated panning sky or tropical pattern overlay */}
         <div className="absolute inset-0 z-0 opacity-20">
           <Image

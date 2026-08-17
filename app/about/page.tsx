@@ -17,7 +17,7 @@ export const metadata = {
 
 export default function AboutPage() {
   return (
-    <main className="flex flex-col flex-1 pt-24">
+    <main className="flex flex-col flex-1 pt-14 md:pt-24">
       {/* 1. Hero Section */}
       <AboutHero />
 

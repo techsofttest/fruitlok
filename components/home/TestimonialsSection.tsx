@@ -44,7 +44,7 @@ export default function TestimonialsSection() {
   const next = () => setActive((a) => (a + 1) % testimonials.length);
 
   return (
-    <section id="testimonials" className="relative w-full min-h-screen md:h-[110vh] overflow-hidden">
+    <section id="testimonials" className="relative w-full min-h-[920px] sm:min-h-[960px] md:min-h-screen md:h-[110vh] py-8 md:py-0 overflow-hidden">
       {/* Green textured background */}
       <div className="absolute inset-0 z-0">
         <Image
@@ -61,15 +61,15 @@ export default function TestimonialsSection() {
       <div className="relative z-10 flex flex-col md:flex-row items-stretch h-full">
 
         {/* ── Left: photo card ── */}
-        <div className="relative md:w-[45%] flex-shrink-0 flex flex-col items-center justify-center py-16 px-10">
+        <div className="relative md:w-[45%] flex-shrink-0 flex flex-col items-center justify-center py-10 sm:py-16 px-6 sm:px-10">
 
           {/* Outer box of Photo frame with absolute quotes overlapping it */}
-          <div className="relative w-80 h-96 md:w-96 md:h-[28rem]">
+          <div className="relative w-64 h-80 sm:w-80 sm:h-96 md:w-96 md:h-[28rem]">
 
             {/* Opening large double quote mark “ (66) */}
             <span
-              className="absolute -top-16 -left-12 font-serif text-brand-yellow leading-none select-none pointer-events-none z-20"
-              style={{ fontSize: "14rem", lineHeight: 1 }}
+              className="absolute -top-12 -left-8 sm:-top-16 sm:-left-12 font-serif text-brand-yellow leading-none select-none pointer-events-none z-20 text-[9rem] sm:text-[14rem]"
+              style={{ lineHeight: 1 }}
               aria-hidden="true"
             >
               “
@@ -81,7 +81,6 @@ export default function TestimonialsSection() {
                 src={current.photo}
                 alt={current.author}
                 fill
-                quality={100}
                 sizes="380px"
                 className="object-cover object-center"
               />
@@ -89,8 +88,8 @@ export default function TestimonialsSection() {
 
             {/* Closing double quote mark ” (99) */}
             <span
-              className="absolute -bottom-24 -right-12 font-serif text-brand-yellow leading-none select-none pointer-events-none z-20"
-              style={{ fontSize: "14rem", lineHeight: 1 }}
+              className="absolute -bottom-16 -right-8 sm:-bottom-24 sm:-right-12 font-serif text-brand-yellow leading-none select-none pointer-events-none z-20 text-[9rem] sm:text-[14rem]"
+              style={{ lineHeight: 1 }}
               aria-hidden="true"
             >
               ”
@@ -98,7 +97,7 @@ export default function TestimonialsSection() {
           </div>
 
           {/* Dot indicators */}
-          <div className="absolute bottom-28 left-1/2 -translate-x-1/2 flex gap-2">
+          <div className="mt-6 sm:absolute sm:bottom-28 sm:left-1/2 sm:-translate-x-1/2 flex gap-2 z-20">
             {testimonials.map((_, i) => (
               <button
                 key={i}
@@ -114,29 +113,29 @@ export default function TestimonialsSection() {
         </div>
 
         {/* ── Right: text (fully centered) ── */}
-        <div className="relative md:w-[55%] flex-1 flex flex-col justify-center py-16 px-8 md:pl-8 md:pr-32">
-          <div className="flex flex-col gap-5 max-w-xl">
+        <div className="relative md:w-[55%] flex-1 flex flex-col justify-center py-8 sm:py-16 px-6 sm:px-8 md:pl-8 md:pr-32 pb-16">
+          <div className="flex flex-col gap-4 sm:gap-5 max-w-xl">
             {/* Label */}
-            <p className="text-sm font-extrabold uppercase tracking-[0.3em] text-brand-yellow">
+            <p className="text-xs sm:text-sm font-extrabold uppercase tracking-[0.3em] text-brand-yellow">
               Client Reviews
             </p>
 
             {/* Heading quote (Dynamic) */}
-            <h2 className="font-flavours text-3xl md:text-4xl lg:text-5xl text-white font-bold leading-tight">
+            <h2 className="font-flavours text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-white font-bold leading-tight">
               {current.heading}
             </h2>
 
             {/* Testimonial body */}
-            <p className="text-white text-lg md:text-2xl font-medium leading-relaxed italic">
+            <p className="text-white text-base sm:text-lg md:text-2xl font-medium leading-relaxed italic">
               &ldquo;{current.quote}&rdquo;
             </p>
 
             {/* Author */}
             <div className="flex flex-col">
-              <p className="font-flavours text-brand-yellow text-2xl font-bold">
+              <p className="font-flavours text-brand-yellow text-xl sm:text-2xl font-bold">
                 — {current.author}
               </p>
-              <p className="text-white text-base mt-0.5">{current.role}</p>
+              <p className="text-white text-xs sm:text-base mt-0.5">{current.role}</p>
             </div>
           </div>
         </div>
@@ -145,13 +144,13 @@ export default function TestimonialsSection() {
         <button
           onClick={prev}
           aria-label="Previous testimonial"
-          className="absolute left-6 top-1/2 -translate-y-1/2 z-20 group cursor-pointer focus:outline-none select-none"
+          className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 group cursor-pointer focus:outline-none select-none"
         >
           {/* Shadow layer */}
           <span className="absolute inset-0 rounded-full bg-[#12470d] translate-y-1" />
           {/* Face layer */}
-          <span className="relative flex w-14 h-14 rounded-full bg-white border-2 border-brand-green text-brand-green items-center justify-center transition-transform duration-150 ease-out group-hover:-translate-y-0.5 group-active:translate-y-1">
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <span className="relative flex w-10 h-10 sm:w-14 sm:h-14 rounded-full bg-white border-2 border-brand-green text-brand-green items-center justify-center transition-transform duration-150 ease-out group-hover:-translate-y-0.5 group-active:translate-y-1">
+            <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M15 19l-7-7 7-7" />
             </svg>
           </span>
@@ -161,13 +160,13 @@ export default function TestimonialsSection() {
         <button
           onClick={next}
           aria-label="Next testimonial"
-          className="absolute right-6 top-1/2 -translate-y-1/2 z-20 group cursor-pointer focus:outline-none select-none"
+          className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 group cursor-pointer focus:outline-none select-none"
         >
           {/* Shadow layer */}
           <span className="absolute inset-0 rounded-full bg-[#12470d] translate-y-1" />
           {/* Face layer */}
-          <span className="relative flex w-14 h-14 rounded-full bg-white border-2 border-brand-green text-brand-green items-center justify-center transition-transform duration-150 ease-out group-hover:-translate-y-0.5 group-active:translate-y-1">
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <span className="relative flex w-10 h-10 sm:w-14 sm:h-14 rounded-full bg-white border-2 border-brand-green text-brand-green items-center justify-center transition-transform duration-150 ease-out group-hover:-translate-y-0.5 group-active:translate-y-1">
+            <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M9 5l7 7-7 7" />
             </svg>
           </span>

@@ -50,6 +50,7 @@ export default function WhyUsSection() {
                   src={reason.image}
                   alt={reason.title}
                   fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 400px"
                   className="object-cover object-center"
                 />
               </div>
