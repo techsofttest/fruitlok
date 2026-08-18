@@ -10,7 +10,7 @@ export default function AboutSection() {
         {/* Left side: Rotated image without shadows or borders */}
         <div className="relative w-full md:w-[45%] aspect-square flex-shrink-0 rotate-3">
           <Image
-            src="/about/about2.png"
+            src="/about/about3.png"
             alt="Fruitlok Flavours Sourcing"
             fill
             sizes="(max-width: 768px) 100vw, 500px"

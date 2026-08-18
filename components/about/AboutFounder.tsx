@@ -4,14 +4,13 @@ export default function AboutFounder() {
   return (
     <section className="bg-gradient-to-b from-yellow-50/50 to-white py-20 px-6 md:px-12 relative z-30">
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12 md:gap-16">
-        {/* Left: Portrait image of Albin */}
-        <div className="relative w-full md:w-[40%] flex justify-center">
-          <div className="relative w-72 h-96 md:w-80 md:h-[450px]">
+        <div className="relative w-full md:w-[45%] flex justify-center">
+          <div className="relative w-70 h-[420px] md:w-[400px] md:h-[540px]">
             <Image
-              src="/about/albin3.png"
+              src="/about/albin4.png"
               alt="Albin - Founder of Fruitlok Flavours"
               fill
-              className="object-cover rounded-3xl"
+              className="object-contain rounded-3xl"
               sizes="(max-width: 768px) 100vw, 350px"
             />
             {/* Handwritten-style "Founder ⤵" indicator */}

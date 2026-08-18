@@ -31,7 +31,7 @@ const PRODUCTS = [
     name: "Freeze-Dried Jackfruit Slices",
     nameClass: "text-brand-yellow",
     desc: "Perfect crunch for cereals, snacks & confectionery.",
-    img: "/hero/Freeze-dried Jackfruit Pieces 1.png",
+    img: "/hero/Freeze-dried Jackfruit Pieces 2.png",
     imgAlt: "Freeze-dried Jackfruit Pieces",
   },
   {
@@ -39,7 +39,7 @@ const PRODUCTS = [
     name: "Freeze-Dried Mango Slices",
     nameClass: "text-brand-green",
     desc: "Packed with natural vitamins and genuine mango flavour.",
-    img: "/hero/Freeze-dried Mango Pieces 1.png",
+    img: "/hero/Freeze-dried Mango Pieces 2.png",
     imgAlt: "Freeze-dried Mango Pieces",
   },
 ];
